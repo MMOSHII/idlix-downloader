@@ -1,0 +1,12 @@
+beautifulsoup4==4.14.3
+curl_cffi==0.14.0
+inquirer==3.4.1
+loguru==0.7.3
+m3u8==6.0.0
+m3u8-To-MP4==0.1.11
+prettytable==3.17.0
+pycryptodome==3.23.0
+requests==2.32.5
+vtt_to_srt3==0.2.0.4
+ffmpeg-python
+streamlit
