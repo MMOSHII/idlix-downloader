@@ -9,17 +9,21 @@ import os
 import random
 import re
 import json
+import tempfile
 import m3u8
 import shutil
 import requests
-import subprocess
 import m3u8_To_MP4
 from loguru import logger
 from bs4 import BeautifulSoup
 from urllib.parse import unquote, urlparse
 from vtt_to_srt.vtt_to_srt import ConvertFile
 from curl_cffi import requests as cffi_requests
-from utils.CryptoJsAesHelper import CryptoJsAes, dec
+
+try:
+    from utils.CryptoJsAesHelper import CryptoJsAes, dec
+except ImportError:
+    from .CryptoJsAesHelper import CryptoJsAes, dec
 
 
 class IdlixHelper:
@@ -40,7 +44,7 @@ class IdlixHelper:
         "Referer": BASE_WEB_URL,
         "Accept-Language": "en-US,en;q=0.9,id;q=0.8"
     }
-    BASE_DIR = os.path.abspath(os.getcwd())
+    BASE_DIR = tempfile.gettempdir()
     DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloaded")
     os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
